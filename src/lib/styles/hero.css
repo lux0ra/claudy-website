@@ -1,0 +1,214 @@
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  max-width: 1220px;
+  min-height: max(400px, 100svh - 166px);
+  padding: clamp(24px, 5vh, 60px) 0;
+}
+.hero-cloud {
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  color: var(--cloud);
+}
+.hero-cloud svg {
+  width: clamp(110px, 17vw, 215px);
+  height: auto;
+  margin-block: -18px;
+  overflow: visible;
+}
+.cloud-ring {
+  stroke: var(--border);
+  stroke-width: 1.1px;
+}
+.cloud-node {
+  fill: var(--card);
+  stroke: var(--signal);
+  stroke-width: 1.4px;
+}
+.cloud-ring.trail {
+  stroke: var(--signal);
+  stroke-width: 1.6px;
+  stroke-dasharray: 10 90;
+  stroke-dashoffset: 100px;
+  opacity: 0;
+}
+.hero-wordmark {
+  max-width: 860px;
+}
+.hero h1 {
+  letter-spacing: -0.075em;
+  text-wrap: balance;
+  font-size: clamp(39px, 5.75vw, 82px);
+  font-weight: 420;
+  line-height: 0.99;
+}
+.hero-summary {
+  color: var(--secondary-fg);
+  text-wrap: balance;
+  margin: 19px auto 0;
+  font-size: clamp(15px, 1.6vw, 19px);
+  line-height: 1.48;
+}
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 21px;
+}
+.hero .button,
+.hero-github {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--shell-control);
+  font-size: var(--shell-nav);
+  line-height: 1rem;
+}
+.hero .button {
+  background: var(--fg);
+  color: var(--bg);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.375rem 0.75rem;
+  font-weight: 470;
+  letter-spacing: -0.014em;
+}
+.hero .button:hover {
+  background: color-mix(in srgb, var(--fg) 87%, var(--bg));
+}
+.hero-github {
+  color: var(--fg);
+  font-weight: 430;
+  margin-inline-start: 0.35rem;
+  text-underline-offset: 0.2em;
+}
+.hero-github:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+.release-announcement {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  min-height: 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--fg);
+  margin-bottom: clamp(22px, 4.5vh, 44px);
+  padding: 0.125rem 0.625rem;
+  font-size: var(--shell-nav);
+  line-height: 1rem;
+  white-space: nowrap;
+}
+.release-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: var(--shell-meta);
+  font-weight: 550;
+}
+.release-status::before {
+  content: '';
+  width: 0.3125rem;
+  height: 0.3125rem;
+  border-radius: 50%;
+  background: var(--signal);
+}
+.release-notes {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.275rem;
+  color: var(--secondary-fg);
+  padding-inline-start: 0.375rem;
+}
+.release-announcement:is(:hover, :focus-visible) .release-notes {
+  color: var(--fg);
+}
+@media (max-width: 700px) {
+  .hero {
+    min-height: max(354px, 100svh - 148px);
+    padding-block: 34px;
+  }
+  .hero-cloud svg {
+    width: clamp(138px, 32vw, 180px);
+  }
+  .hero h1 {
+    max-width: 12ch;
+    margin-inline: auto;
+    font-size: clamp(40px, 10.1vw, 57px);
+  }
+  .hero-summary {
+    max-width: 32ch;
+    margin-top: 13px;
+  }
+  .cta-row {
+    gap: 5px;
+    margin-top: 16px;
+  }
+  .hero .button,
+  .hero-github {
+    min-height: 2.75rem;
+  }
+}
+@media (max-width: 355px) {
+  .release-announcement {
+    gap: 0.375rem;
+    padding-inline: 0.5rem;
+  }
+  .release-notes {
+    padding-inline-start: 0.25rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-wordmark,
+  .hero-cloud svg {
+    animation: hero-in 0.52s var(--motion-out) both;
+  }
+  .hero-cloud svg {
+    animation-delay: 60ms;
+    animation-fill-mode: backwards;
+  }
+  .cloud-ring.trail {
+    /* Release the trail's animation layer after the SVG comes to rest. */
+    animation: node-travel 2.1s ease-in-out 0.1s;
+  }
+  .hero .button {
+    transition:
+      background-color 0.16s ease,
+      transform 0.18s var(--motion-out);
+  }
+  .hero .button:hover {
+    transform: translateY(-2px);
+  }
+  .hero .button:active {
+    transform: translateY(1px);
+  }
+  .release-notes {
+    transition: color 0.18s;
+  }
+}
+@keyframes hero-in {
+  from {
+    opacity: 0.55;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes node-travel {
+  8%,
+  82% {
+    opacity: 0.8;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}

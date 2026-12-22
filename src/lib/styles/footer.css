@@ -1,0 +1,41 @@
+.site-footer {
+  border-top: 1px solid rgba(128, 128, 128, 0.22);
+  padding-top: 56px;
+}
+.footer-columns {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 28px;
+  font-size: 14px;
+}
+.footer-columns a {
+  display: block;
+  padding: 5px 0;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.72;
+}
+.footer-columns a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+.footer-columns b {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.footer-wordmark {
+  display: block;
+  width: 117.5vw;
+  max-width: none;
+  margin-left: calc(50% - 59.9vw);
+  height: clamp(170px, 38vw, 560px);
+  margin-top: 40px;
+  font-weight: 700;
+  font-family: inherit;
+  pointer-events: none;
+  user-select: none;
+}

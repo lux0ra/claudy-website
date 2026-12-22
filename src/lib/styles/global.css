@@ -1,0 +1,171 @@
+@layer theme, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import './shell.css';
+@import './hero.css';
+@import './landing.css';
+@import './footer.css';
+@import './docs.css';
+
+@font-face {
+  font-family: Geist;
+  src: url('/media/geist.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --font-sans: Geist, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+  --bg: var(--color-neutral-50);
+  --fg: var(--color-neutral-900);
+  --card: var(--color-white);
+  --muted: var(--color-neutral-100);
+  --accent: var(--color-neutral-100);
+  --border: var(--color-neutral-200);
+  --secondary-fg: var(--color-neutral-600);
+  --muted-fg: var(--color-neutral-600);
+  --outline: var(--color-neutral-400);
+  --signal: var(--color-neutral-500);
+  --nav-hover: var(--color-blue-700);
+  --cloud: var(--color-black);
+  --motion-out: cubic-bezier(0.2, 0.72, 0.28, 1);
+  --shell-header: 3.25rem;
+  --shell-control: 2rem;
+  --shell-nav: 0.75rem;
+  --shell-brand: 0.875rem;
+  --shell-meta: 0.6875rem;
+  --shell-width: 80rem;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: var(--color-black);
+  --fg: var(--color-neutral-100);
+  --card: var(--color-neutral-950);
+  --muted: var(--color-neutral-950);
+  --accent: var(--color-neutral-900);
+  --border: var(--color-neutral-800);
+  --secondary-fg: var(--color-neutral-400);
+  --muted-fg: var(--color-neutral-400);
+  --outline: var(--color-neutral-600);
+  --signal: var(--color-neutral-400);
+  --nav-hover: var(--color-blue-300);
+  --cloud: var(--fg);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: var(--color-black);
+    --fg: var(--color-neutral-100);
+    --card: var(--color-neutral-950);
+    --muted: var(--color-neutral-950);
+    --accent: var(--color-neutral-900);
+    --border: var(--color-neutral-800);
+    --secondary-fg: var(--color-neutral-400);
+    --muted-fg: var(--color-neutral-400);
+    --outline: var(--color-neutral-600);
+    --signal: var(--color-neutral-400);
+    --nav-hover: var(--color-blue-300);
+    --cloud: var(--fg);
+    color-scheme: dark;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--shell-header) + 10px);
+  overflow-x: clip;
+}
+body {
+  overflow-x: clip;
+  min-width: 0;
+  margin: 0;
+}
+button,
+a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  background: 0 0;
+  border: 0;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+img {
+  max-width: 100%;
+}
+svg {
+  flex-shrink: 0;
+  display: block;
+}
+button:focus-visible,
+a:focus-visible,
+[tabindex='0']:focus-visible,
+pre:focus {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+::selection {
+  color: var(--bg);
+  background: var(--fg);
+}
+.wrap {
+  width: min(100% - 48px, 1480px);
+  margin-inline: auto;
+}
+.skip {
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  position: absolute;
+  overflow: hidden;
+}
+.skip:focus {
+  z-index: 20;
+  position: fixed;
+  clip-path: none;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  width: auto;
+  height: auto;
+  padding: 10px 15px;
+  top: 8px;
+  left: 8px;
+  overflow: visible;
+}
+@media (max-width: 700px) {
+  .wrap {
+    width: calc(100% - 36px);
+  }
+}
+@media (max-width: 355px) {
+  .wrap {
+    width: calc(100% - 28px);
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+.svelte-kit/
+.wrangler/
+.env
+.env.*
+!.env.example
+.dev.vars*
+.DS_Store
+.cloudflare/
+.artifacts/

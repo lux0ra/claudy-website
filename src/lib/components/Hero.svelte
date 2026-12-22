@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { useLocale } from '#lib/i18n/index';
+  const locale = useLocale();
   import { releaseUrl, type Release } from '#lib/release';
   import { repository } from '#lib/site';
   let { release }: { release: Release } = $props();
@@ -6,9 +8,9 @@
 
 <section class="wrap hero" aria-labelledby="hero-title">
   <a class="release-announcement" href={releaseUrl(release.tag)}>
-    <span class="release-status">Stable</span>
+    <span class="release-status">{locale.text.hero.stable}</span>
     <span class="release-version">Claudy {release.tag}</span>
-    <span class="release-notes">Release notes <span aria-hidden="true">›</span></span>
+    <span class="release-notes">{locale.text.hero.notes} <span aria-hidden="true">›</span></span>
   </a>
   <div class="hero-cloud" aria-hidden="true">
     <svg viewBox="0 0 260 195" fill="none">
@@ -26,11 +28,11 @@
     </svg>
   </div>
   <div class="hero-wordmark">
-    <h1 id="hero-title">Self-hosted file sharing.</h1>
-    <p class="hero-summary">Your files, media, and Markdown on a server you control.</p>
+    <h1 id="hero-title">{locale.text.hero.title}</h1>
+    <p class="hero-summary">{locale.text.hero.summary}</p>
     <div class="cta-row">
-      <a href="#download" class="button primary">Download now</a>
-      <a href={repository} class="hero-github">View on GitHub</a>
+      <a href="#download" class="button primary">{locale.text.hero.download}</a>
+      <a href={repository} class="hero-github">{locale.text.hero.github}</a>
     </div>
   </div>
 </section>

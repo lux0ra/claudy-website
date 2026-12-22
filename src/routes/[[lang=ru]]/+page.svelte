@@ -1,6 +1,9 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import snapshot from '../../content/release.json';
+  import snapshot from '../../../content/release.json';
+  import { useLocale } from '#lib/i18n/index';
+
+  const locale = useLocale();
   import type { ReleaseResult } from '#lib/release';
   import Seo from '#lib/components/Seo.svelte';
   import Hero from '#lib/components/Hero.svelte';
@@ -22,11 +25,7 @@
   });
 </script>
 
-<Seo
-  title="Claudy — Self-hosted file sharing"
-  description="Your files, media, and Markdown on a server you control. Explore Claudy and download the stable Linux release."
-  path="/"
-/>
+<Seo title={locale.text.hero.seoTitle} description={locale.text.hero.seoDescription} path="/" />
 <Hero release={result.release} />
 <Features />
 <Architecture />

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="%claudy.lang%">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -11,6 +11,19 @@
         const mode = localStorage.getItem('claudy-theme');
         if (mode === 'light' || mode === 'dark') document.documentElement.dataset.theme = mode;
       } catch {}
+    </script>
+    <script>
+      if (location.pathname === '/' && new URLSearchParams(location.search).get('lang') !== 'en') {
+        let saved;
+        try {
+          saved = localStorage.getItem('claudy-language');
+        } catch {}
+        const browser = navigator.languages?.[0] || navigator.language;
+        if (saved === 'ru' || (saved !== 'en' && /^ru(?:-|$)/i.test(browser))) {
+          document.documentElement.style.visibility = 'hidden';
+          location.replace('/ru/' + location.search + location.hash);
+        }
+      }
     </script>
     %sveltekit.head%
   </head>

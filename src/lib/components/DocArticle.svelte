@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { useLocale } from '#lib/i18n/index';
   import { ExternalLink } from '@lucide/svelte';
   import DocNav from './DocNav.svelte';
   import Seo from './Seo.svelte';
@@ -20,25 +21,34 @@
       version: string;
     };
   } = $props();
+  const locale = useLocale();
+  const changelog = $derived(current === 'changelog');
+  const title = $derived(changelog ? locale.text.docs.changelog : document.title);
 </script>
 
-<Seo title={`${document.title} — Claudy`} {description} {path} />
+<Seo title={`${title} — Claudy`} {description} {path} />
 <div class="wrap docs-layout">
   <DocNav {current} />
   <div class="docs-reading">
     <article class="docs-prose">
       <!-- Markdown is rendered with raw HTML disabled on the server. -->
-      {@html document.html}
+      {#if changelog}
+        <h1 id="changelog">{title}</h1>
+        <p>{locale.text.docs.changelogIntro}</p>
+        <div lang="en">{@html document.html}</div>
+      {:else}
+        {@html document.html}
+      {/if}
       <a class="text-link doc-source" href={document.sourceUrl}>
-        View upstream source · {document.version}
+        {locale.text.docs.source} · {document.version}
         <ExternalLink size={14} strokeWidth={1.75} aria-hidden="true" />
       </a>
     </article>
     {#if document.headings.length > 1}
-      <nav class="docs-toc" aria-label="On this page">
-        <b>On this page</b>
+      <nav class="docs-toc" aria-label={locale.text.docs.onPage}>
+        <b>{locale.text.docs.onPage}</b>
         {#each document.headings as { id, label } (id)}
-          <a href={`#${id}`}>{label}</a>
+          <a href={`#${id}`} lang={changelog ? 'en' : undefined}>{label}</a>
         {/each}
       </nav>
     {/if}

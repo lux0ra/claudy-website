@@ -1,12 +1,14 @@
 <script lang="ts">
   import DocArticle from '#lib/components/DocArticle.svelte';
+  import { useLocale } from '#lib/i18n/index';
   import type { PageProps } from './$types';
   let { data }: PageProps = $props();
+  const locale = useLocale();
 </script>
 
 <DocArticle
-  current="changelog"
-  path="/changelog"
-  description="Release history and changes from the official Claudy repository."
+  current={data.slug}
+  path={`/docs/${data.slug}`}
+  description={locale.text.docs.items[data.slug].summary}
   document={data.document}
 />

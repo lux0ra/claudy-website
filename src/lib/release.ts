@@ -1,8 +1,8 @@
 import { repository } from './site';
 
 export const architectures = [
-  { id: 'amd64', label: 'AMD64', description: 'x86-64 · Intel / AMD' },
-  { id: 'arm64', label: 'ARM64', description: 'AArch64 · 64-bit ARM' },
+  { id: 'amd64', label: 'AMD64' },
+  { id: 'arm64', label: 'ARM64' },
 ] as const;
 export type Architecture = (typeof architectures)[number]['id'];
 

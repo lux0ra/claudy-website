@@ -2,11 +2,16 @@ import { fetchStableRelease } from '../src/lib/server/github';
 import { docs } from '../src/lib/site';
 
 const release = await fetchStableRelease(process.env.GITHUB_TOKEN);
-const files = [...docs.map(({ source }) => source), 'CHANGELOG.md', 'NOTICE', 'LICENSE'];
+const files = new Set([
+  ...docs.flatMap(({ source }) => Object.values(source)),
+  'CHANGELOG.md',
+  'NOTICE',
+  'LICENSE',
+]);
 const raw = 'https://raw.githubusercontent.com/lux0ra/claudy';
 
 const results = await Promise.all(
-  files.map(async (path) => {
+  Array.from(files, async (path) => {
     const response = await fetch(`${raw}/${release.tag}/${path}`, {
       signal: AbortSignal.timeout(12000),
     });

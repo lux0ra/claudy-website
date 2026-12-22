@@ -1,38 +1,40 @@
 <script lang="ts">
+  import { useLocale } from '#lib/i18n/index';
+  const locale = useLocale();
   import { license, repository } from '#lib/site';
-  const columns = [
+  const columns = $derived([
     {
-      title: 'Project',
+      title: locale.text.footer.project,
       links: [
         ['GitHub', repository],
-        ['Releases', `${repository}/releases`],
-        ['Changelog', '/changelog'],
+        [locale.text.footer.releases, `${repository}/releases`],
+        [locale.text.docs.changelog, locale.path('/changelog')],
       ],
     },
     {
-      title: 'Docs',
+      title: locale.text.footer.docs,
       links: [
-        ['Install', '/docs/installation'],
-        ['API', '/docs/api'],
-        ['Upgrade', '/docs/upgrade'],
+        [locale.text.footer.install, locale.path('/docs/installation')],
+        [locale.text.docs.items.api.title, locale.path('/docs/api')],
+        [locale.text.docs.items.upgrade.title, locale.path('/docs/upgrade')],
       ],
     },
     {
-      title: 'Community',
+      title: locale.text.footer.community,
       links: [
-        ['Contributing', `${repository}/blob/main/CONTRIBUTING.md`],
-        ['Security', `${repository}/blob/main/SECURITY.md`],
-        ['Issues', `${repository}/issues`],
+        [locale.text.footer.contributing, `${repository}/blob/main/CONTRIBUTING.md`],
+        [locale.text.footer.security, `${repository}/blob/main/SECURITY.md`],
+        [locale.text.footer.issues, `${repository}/issues`],
       ],
     },
-  ];
+  ]);
 </script>
 
 <footer class="site-footer">
   <div class="footer-columns">
     <div>
       <b>Claudy by luxora</b>
-      <span class="footer-description">Self-hosted file sharing.</span>
+      <span class="footer-description">{locale.text.footer.summary}</span>
       <a class="footer-license" href={license}>AGPL-3.0-only</a>
     </div>
     {#each columns as { title, links } (title)}

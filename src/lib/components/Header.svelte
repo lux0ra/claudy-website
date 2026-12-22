@@ -2,13 +2,16 @@
   import { afterNavigate } from '$app/navigation';
   import { Menu, Moon, Sun, X } from '@lucide/svelte';
   import { onMount } from 'svelte';
+  import { useLocale } from '#lib/i18n/index';
+  import LanguageSwitch from './LanguageSwitch.svelte';
   import { repository } from '#lib/site';
 
   type Theme = 'system' | 'dark' | 'light';
-  const links = [
-    { href: '/#features', label: 'Features' },
-    { href: '/#documentation', label: 'Documentation' },
-  ];
+  const locale = useLocale();
+  const links = $derived([
+    { href: locale.path('/#features'), label: locale.text.nav.features },
+    { href: locale.path('/#documentation'), label: locale.text.nav.docs },
+  ]);
 
   let theme = $state<Theme>('system');
   let systemDark = $state(false);
@@ -18,7 +21,9 @@
     systemDark ? ['system', 'light', 'dark'] : ['system', 'dark', 'light'],
   );
   const nextTheme = $derived(modes[(modes.indexOf(theme) + 1) % modes.length]);
-  const themeLabel = $derived(`Theme: ${theme}. Switch to ${nextTheme}`);
+  const themeLabel = $derived(
+    `${locale.text.nav.theme}: ${locale.text.nav.modes[theme]}. ${locale.text.nav.switchTheme} ${locale.text.nav.modes[nextTheme]}`,
+  );
 
   onMount(() => {
     const saved = document.documentElement.dataset.theme;
@@ -57,11 +62,11 @@
 </script>
 
 <svelte:window onkeydown={closeOnEscape} />
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">{locale.text.nav.skip}</a>
 <div id="top" class="header-spacer" aria-hidden="true"></div>
 <header class="site-header">
   <div class="wrap head-inner">
-    <a class="brand" href="/" aria-label="Claudy home">
+    <a class="brand" href={locale.path('/')} aria-label={locale.text.nav.home}>
       <svg
         width="18"
         height="18"
@@ -80,7 +85,7 @@
       </svg>
       <span>Claudy</span>
     </a>
-    <nav class="head-links" aria-label="Main navigation">
+    <nav class="head-links" aria-label={locale.text.nav.main}>
       {#each links as { href, label } (href)}
         <a {href}>{label}</a>
       {/each}
@@ -96,10 +101,11 @@
         <Moon class="theme-moon" size={16} strokeWidth={1.75} aria-hidden="true" />
         <Sun class="theme-sun" size={16} strokeWidth={1.75} aria-hidden="true" />
       </button>
+      <LanguageSwitch />
       <button
         class="icon-btn menu-btn"
         type="button"
-        aria-label={open ? 'Close navigation' : 'Open navigation'}
+        aria-label={open ? locale.text.nav.close : locale.text.nav.open}
         aria-expanded={open}
         aria-controls="mobile-nav"
         bind:this={menuButton}
@@ -112,8 +118,8 @@
       </button>
     </div>
   </div>
-  <nav class="wrap mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden={!open}>
-    {#each [...links, { href: '/#download', label: 'Download' }, { href: repository, label: 'GitHub' }] as { href, label } (href)}
+  <nav class="wrap mobile-nav" id="mobile-nav" aria-label={locale.text.nav.mobile} hidden={!open}>
+    {#each [...links, { href: locale.path('/#download'), label: locale.text.nav.download }, { href: repository, label: 'GitHub' }] as { href, label } (href)}
       <a
         {href}
         onclick={() => {

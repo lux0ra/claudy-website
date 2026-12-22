@@ -1,18 +1,22 @@
 import MarkdownIt from 'markdown-it';
+import { localizedPath, type Language } from '#lib/i18n/locale';
 import { docs, repository } from '#lib/site';
 import snapshot from '../../../content/release.json';
 import configExample from '../../../content/upstream/.env.example?raw';
+import configEn from '../../../content/configuration.en.md?raw';
+import configRu from '../../../content/configuration.ru.md?raw';
 
-const files = import.meta.glob('../../../content/upstream/**/*', {
-  eager: true,
-  query: '?raw',
-  import: 'default',
-}) as Record<string, string>;
+const files = import.meta.glob<string>(
+  ['../../../content/upstream/docs/**/*.md', '../../../content/upstream/CHANGELOG.md'],
+  { eager: true, query: '?raw', import: 'default' },
+);
 const markdown = new MarkdownIt({ html: false, linkify: true });
 
 type Heading = { id: string; label: string };
 type RenderContext = {
   source: string;
+  language: Language;
+  canonical?: string[];
   title: string;
   headings: Heading[];
   used: Set<string>;
@@ -44,15 +48,18 @@ markdown.block.ruler.before('paragraph', 'claudy-details', (state, line, end, si
 
 markdown.core.ruler.push('documentation-links', ({ tokens, env: state }) => {
   const env = state as RenderContext;
+  let headingIndex = 0;
   for (const [index, token] of tokens.entries()) {
     if (token.type === 'heading_open') {
       const label = tokens[index + 1].children?.map((child) => child.content).join('') || '';
       const base =
+        env.canonical?.[headingIndex++] ||
         label
           .toLowerCase()
           .trim()
           .replace(/[^\p{L}\p{N}\s_-]/gu, '')
-          .replace(/\s/g, '-') || 'section';
+          .replace(/\s/g, '-') ||
+        'section';
       let id = base;
       let suffix = 1;
       while (env.used.has(id)) id = `${base}-${suffix++}`;
@@ -79,42 +86,85 @@ markdown.core.ruler.push('documentation-links', ({ tokens, env: state }) => {
         continue;
       }
       const path = decodeURIComponent(target.pathname.slice(new URL(root).pathname.length));
-      const local = docs.find((doc) => doc.source === path);
-      if (local) child.attrSet('href', `/docs/${local.slug}${target.hash}`);
-      else if (path === 'CHANGELOG.md') child.attrSet('href', `/changelog${target.hash}`);
+      const local = docs.find(({ source }) => source.en === path || source.ru === path);
+      if (local)
+        child.attrSet('href', localizedPath(env.language, `/docs/${local.slug}`) + target.hash);
+      else if (path === 'CHANGELOG.md')
+        child.attrSet('href', localizedPath(env.language, '/changelog') + target.hash);
       else child.attrSet('href', target.href);
     }
   }
 });
 
-export function renderDocument(source: string) {
-  const upstream =
-    source === '.env.example' ? configExample : files[`../../../content/upstream/${source}`];
-  if (!upstream) throw new Error(`Missing upstream document: ${source}`);
+type DocSource = (typeof docs)[number]['source'];
 
-  let content = upstream;
-  if (source === 'docs/INSTALL.md') {
-    // The configuration parser and .env.example use OBJECT_PROVIDER.
-    content = upstream.replaceAll('OBJECT_STORAGE_PROVIDER=s3', 'OBJECT_PROVIDER=s3');
-  }
+function readDocument(source: string, language: Language) {
   if (source === '.env.example') {
-    content = `# Configuration
-
-Copy the upstream environment template into your service data directory as \`.env\`. The standard systemd installer uses \`/var/lib/claudy/.env\`. See the [installation guide](docs/INSTALL.md#option-b-headless-env-configuration) for headless setup and the [Oracle guide](docs/ORACLE.md) for Oracle Object Storage.
-
-## Environment template
-
-\`\`\`dotenv
-${upstream.trimEnd()}
-\`\`\`
-`;
+    const intro = language === 'ru' ? configRu : configEn;
+    return intro + '\n```dotenv\n' + configExample.trimEnd() + '\n```\n';
   }
 
-  const context: RenderContext = { source, title: '', headings: [], used: new Set() };
-  const html = markdown.render(content, context);
+  const upstream = files[`../../../content/upstream/${source}`];
+  if (!upstream) throw new Error(`Missing upstream document: ${source}`);
+  const content = upstream.replace(
+    /^(?:\*\*English\*\* · \[Русский\]\([^\n]*\)|\[English\]\([^\n]*\) · \*\*Русский\*\*)\s*$/m,
+    '',
+  );
+  // The configuration parser and .env.example use OBJECT_PROVIDER.
+  return source.endsWith('/INSTALL.md')
+    ? content.replaceAll('OBJECT_STORAGE_PROVIDER=s3', 'OBJECT_PROVIDER=s3')
+    : content;
+}
+
+function parse(content: string, source: string, language: Language, canonical?: string[]) {
+  const context: RenderContext = {
+    source,
+    language,
+    canonical,
+    title: '',
+    headings: [],
+    used: new Set(),
+  };
+  const tokens = markdown.parse(content, context);
+  return { context, tokens, headings: tokens.filter((token) => token.type === 'heading_open') };
+}
+
+export function renderDocument(sources: DocSource, language: Language) {
+  const source = sources[language];
+  const content = readDocument(source, language);
+  let result = parse(content, source, language);
+
+  if (language === 'ru') {
+    const english = parse(readDocument(sources.en, 'en'), sources.en, 'en');
+    const sameStructure =
+      english.headings.length === result.headings.length &&
+      english.headings.every((heading, index) => heading.tag === result.headings[index].tag);
+
+    // Keep fragment links stable between languages while the source headings align.
+    if (sameStructure) {
+      const ids = english.headings.map((heading) => String(heading.attrGet('id')));
+      result = parse(content, source, language, ids);
+    }
+  }
+
   return {
-    html,
-    title: context.title,
+    html: markdown.renderer.render(result.tokens, markdown.options, result.context),
+    title: result.context.title,
+    headings: result.context.headings,
+    sourceUrl: `${repository}/blob/${snapshot.tag}/${source}`,
+    version: snapshot.tag,
+  };
+}
+
+export function renderChangelog(language: Language) {
+  const source = 'CHANGELOG.md';
+  const upstream = readDocument(source, language);
+  const beginning = upstream.search(/^## /m);
+  const content = beginning >= 0 ? upstream.slice(beginning) : upstream;
+  const { context, tokens } = parse(content, source, language);
+  return {
+    html: markdown.renderer.render(tokens, markdown.options, context),
+    title: '',
     headings: context.headings,
     sourceUrl: `${repository}/blob/${snapshot.tag}/${source}`,
     version: snapshot.tag,

@@ -1,41 +1,47 @@
 <script lang="ts">
+  import { useLocale } from '#lib/i18n/index';
+  const locale = useLocale();
   import { BookOpen, Braces, ExternalLink, ShieldCheck } from '@lucide/svelte';
   import { license, repository } from '#lib/site';
   import SectionHead from './SectionHead.svelte';
 
-  const links = [
+  const links = $derived([
     {
       icon: BookOpen,
-      title: 'Installation guide',
-      detail: 'Linux setup, HTTPS and first run.',
-      href: '/docs/installation',
+      title: locale.text.resources.install,
+      detail: locale.text.docs.items.installation.summary,
+      href: locale.path('/docs/installation'),
     },
     {
       icon: Braces,
-      title: 'API reference',
-      detail: 'Uploads, tokens and client integrations.',
-      href: '/docs/api',
+      title: locale.text.resources.api,
+      detail: locale.text.docs.items.api.summary,
+      href: locale.path('/docs/api'),
     },
     {
       icon: ShieldCheck,
-      title: 'Updates & backups',
-      detail: 'Signed updates, snapshots and rollback.',
-      href: '/docs/upgrade',
+      title: locale.text.resources.upgrade,
+      detail: locale.text.docs.items.upgrade.summary,
+      href: locale.path('/docs/upgrade'),
     },
     {
       icon: null,
-      title: 'Source repository',
-      detail: 'Code, issues and release history.',
+      title: locale.text.resources.source,
+      detail: locale.text.resources.sourceDetail,
       href: repository,
     },
-  ];
+  ]);
 </script>
 
 <section class="section wrap resources" id="documentation" aria-labelledby="docs-title">
-  <SectionHead id="docs-title" eyebrow="Documentation & open source" title="Open by design.">
+  <SectionHead
+    id="docs-title"
+    eyebrow={locale.text.resources.eyebrow}
+    title={locale.text.resources.title}
+  >
     <p>
-      Claudy is licensed under <a href={license}>AGPL-3.0-only</a>. Read the source, run it
-      yourself, or contribute on GitHub.
+      {locale.text.resources.licenseLead} <a href={license}>AGPL-3.0-only</a>{locale.text.resources
+        .licenseTail}
     </p>
   </SectionHead>
   <div class="doc-list">

@@ -77,9 +77,47 @@
   padding: 0;
   color: var(--secondary-fg);
 }
-.icon-btn:hover {
+.icon-btn:is(:hover, :active, [aria-expanded='true']) {
   color: var(--fg);
+}
+.language-switch {
+  position: relative;
+}
+.language-options:not([hidden]) {
+  display: grid;
+}
+.language-options {
+  position: absolute;
+  z-index: 1;
+  inset: calc(100% + 6px) 0 auto auto;
+  min-width: 128px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 8%);
+}
+.language-options a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--shell-control);
+  padding-inline: 8px;
+  border-radius: 4px;
+  color: var(--secondary-fg);
+  font-size: var(--shell-nav);
+}
+.language-options a:is(:hover, :focus-visible) {
   background: var(--accent);
+}
+.language-options [aria-current] {
+  color: var(--fg);
+}
+@media (pointer: coarse) {
+  .language-options a {
+    min-height: 44px;
+  }
 }
 .menu-btn,
 .mobile-nav {
@@ -117,9 +155,7 @@
     transition: color 0.18s;
   }
   .icon-btn {
-    transition:
-      background-color 0.16s ease,
-      color 0.16s ease;
+    transition: color 0.16s ease;
   }
 }
 .theme .theme-sun {

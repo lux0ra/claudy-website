@@ -1,10 +1,12 @@
 <script lang="ts">
+  import { useLocale } from '#lib/i18n/index';
+  const locale = useLocale();
   import { Check, Copy, Terminal } from '@lucide/svelte';
   import { architectures, assetBase, type Architecture, type Release } from '#lib/release';
 
   let { release }: { release: Release } = $props();
   let architecture = $state<Architecture>('amd64');
-  let feedback = $state('');
+  let feedback = $state<'success' | 'copyFallback' | null>(null);
   let code = $state<HTMLElement>();
   let reset: ReturnType<typeof setTimeout> | undefined;
   const arch = $derived(
@@ -35,7 +37,7 @@
     clearTimeout(reset);
     try {
       await navigator.clipboard.writeText(commands);
-      feedback = 'Commands copied.';
+      feedback = 'success';
     } catch {
       const selection = window.getSelection();
       if (selection && code) {
@@ -44,10 +46,10 @@
         selection.removeAllRanges();
         selection.addRange(range);
       }
-      feedback = 'Copy the selected commands using your keyboard or browser menu.';
+      feedback = 'copyFallback';
     }
     reset = setTimeout(() => {
-      feedback = '';
+      feedback = null;
     }, 2500);
   }
 </script>
@@ -55,24 +57,28 @@
 <section class="quickstart" aria-labelledby="quickstart-title">
   <div class="code-head">
     <h3 class="terminal-title" id="quickstart-title">
-      <Terminal size={16} strokeWidth={1.75} aria-hidden="true" />Quick start
+      <Terminal size={16} strokeWidth={1.75} aria-hidden="true" />{locale.text.downloads.quick
+        .title}
     </h3>
     {#if ready}
       <button type="button" class="copy-btn" onclick={copy}>
-        {#if feedback === 'Commands copied.'}
-          <Check size={14} strokeWidth={1.75} aria-hidden="true" /> Copied
+        {#if feedback === 'success'}
+          <Check size={14} strokeWidth={1.75} aria-hidden="true" />
+          {locale.text.downloads.quick.copied}
         {:else}
-          <Copy size={14} strokeWidth={1.75} aria-hidden="true" /> Copy commands
+          <Copy size={14} strokeWidth={1.75} aria-hidden="true" />
+          {locale.text.downloads.quick.copy}
         {/if}
       </button>
     {/if}
   </div>
   {#if ready}
     <div class="code-body">
-      <pre aria-label="Shell installation commands"><code bind:this={code}>{commands}</code></pre>
+      <pre aria-label={locale.text.downloads.quick.commands}><code bind:this={code}>{commands}</code
+        ></pre>
     </div>
     <div class="code-foot">
-      <div class="arch-switch" role="group" aria-label="Installation architecture">
+      <div class="arch-switch" role="group" aria-label={locale.text.downloads.quick.architecture}>
         {#each architectures as { id, label } (id)}
           {#if release.assets[`claudy-linux-${id}`]}
             <button
@@ -80,7 +86,7 @@
               aria-pressed={arch === id}
               onclick={() => {
                 architecture = id;
-                feedback = '';
+                feedback = null;
               }}
             >
               {label}
@@ -92,10 +98,11 @@
     </div>
   {:else}
     <p class="install-note">
-      The installer bundle is unavailable for this release. See the <a href="/docs/installation">
-        installation guide
-      </a>.
+      {locale.text.downloads.quick.unavailable}
+      <a href={locale.path('/docs/installation')}>{locale.text.downloads.quick.guide}</a>.
     </p>
   {/if}
-  <span class="sr-only" aria-live="polite">{feedback}</span>
+  <span class="sr-only" aria-live="polite">
+    {feedback ? locale.text.downloads.quick[feedback] : ''}
+  </span>
 </section>

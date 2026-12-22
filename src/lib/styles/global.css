@@ -50,7 +50,7 @@
   --muted-fg: var(--color-neutral-400);
   --outline: var(--color-neutral-600);
   --signal: var(--color-neutral-400);
-  --nav-hover: var(--color-blue-300);
+  --nav-hover: var(--color-blue-500);
   --cloud: var(--fg);
   color-scheme: dark;
 }
@@ -67,7 +67,7 @@
     --muted-fg: var(--color-neutral-400);
     --outline: var(--color-neutral-600);
     --signal: var(--color-neutral-400);
-    --nav-hover: var(--color-blue-300);
+    --nav-hover: var(--color-blue-500);
     --cloud: var(--fg);
     color-scheme: dark;
   }

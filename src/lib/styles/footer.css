@@ -1,4 +1,5 @@
 .site-footer {
+  overflow: clip;
   border-top: 1px solid rgba(128, 128, 128, 0.22);
   padding-top: 56px;
 }

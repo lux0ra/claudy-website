@@ -1,9 +1,9 @@
 {
-  "tag": "v2.6.15",
-  "publishedAt": "2026-12-22T14:44:43Z",
+  "tag": "v2.7.5",
+  "publishedAt": "2026-12-22T22:48:35Z",
   "assets": {
-    "claudy-linux-amd64": 22794402,
-    "claudy-linux-arm64": 21692578,
+    "claudy-linux-amd64": 23048354,
+    "claudy-linux-arm64": 21954722,
     "install.sh": 5793,
     "checksums.txt": 320,
     "checksums.txt.sig": 89

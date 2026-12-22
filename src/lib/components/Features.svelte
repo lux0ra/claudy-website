@@ -2,6 +2,7 @@
   import { useLocale } from '#lib/i18n/index';
   const locale = useLocale();
   import { Archive, ChartNoAxesColumn, Folders, Image, KeyRound, Share2 } from '@lucide/svelte';
+  import ProductShot from './ProductShot.svelte';
   import SectionHead from './SectionHead.svelte';
 
   const features = [
@@ -34,23 +35,11 @@
     {/each}
   </div>
   <div class="product-shots">
-    <img
-      class="product-shot"
-      src="/media/library.webp"
-      alt={locale.text.features.libraryAlt}
-      width="1280"
-      height="685"
-      loading="lazy"
-      decoding="async"
-    />
-    <img
-      class="product-shot"
-      src="/media/markdown.webp"
-      alt={locale.text.features.markdownAlt}
-      width="1280"
-      height="887"
-      loading="lazy"
-      decoding="async"
-    />
+    <ProductShot view="library" alt={locale.text.features.libraryAlt} />
+    <ProductShot view="markdown" alt={locale.text.features.markdownAlt} />
+    <div class="product-shots-pair">
+      <ProductShot view="analytics" alt={locale.text.features.analyticsAlt} />
+      <ProductShot view="settings" alt={locale.text.features.settingsAlt} />
+    </div>
   </div>
 </section>

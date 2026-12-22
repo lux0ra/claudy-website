@@ -139,6 +139,9 @@
     width: 2.75rem;
     height: 2.75rem;
   }
+  .language-options a {
+    min-height: 44px;
+  }
   .mobile-nav:not([hidden]) {
     display: grid;
     grid-template-columns: 1fr 1fr;

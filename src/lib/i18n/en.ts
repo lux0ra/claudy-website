@@ -12,7 +12,7 @@ export const en = {
     language: 'Language',
     theme: 'Theme',
     switchTheme: 'Switch to',
-    modes: { system: 'system', light: 'light', dark: 'dark' },
+    modes: { system: 'system', light: 'light', dark: 'AMOLED' },
   },
   hero: {
     title: 'Self-hosted file sharing.',
@@ -30,6 +30,8 @@ export const en = {
     summary: 'The tools to organize your own files and choose what other people can see.',
     libraryAlt: 'Claudy file library',
     markdownAlt: 'Claudy Markdown viewer',
+    analyticsAlt: 'Claudy analytics dashboard',
+    settingsAlt: 'Claudy storage settings',
     items: {
       files: {
         title: 'Files & folders',

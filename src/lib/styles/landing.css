@@ -3,14 +3,6 @@
   text-underline-offset: 3px;
   text-decoration: underline;
 }
-.eyeline,
-.release-chip,
-.asset-size,
-.release-source,
-.code-foot > span,
-.ar-name {
-  font-family: var(--font-mono);
-}
 .eyeline {
   color: var(--secondary-fg);
   letter-spacing: 0.045em;
@@ -294,7 +286,6 @@ h2 {
 }
 .arch-switch button {
   min-height: 24px;
-  font-family: var(--font-mono);
   padding: 3px 7px;
   font-size: 0.63rem;
 }
@@ -590,7 +581,6 @@ h2 {
   display: block;
   width: 100%;
   height: auto;
-  margin-top: 32px;
   border: 1px solid rgba(128, 128, 128, 0.25);
   border-radius: 10px;
 }
@@ -609,5 +599,48 @@ h2 {
   .resources {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
+  }
+}
+
+.product-shots,
+.product-shots-pair {
+  display: grid;
+  gap: 24px;
+}
+
+.product-shots {
+  margin-top: 32px;
+}
+
+.product-shots-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.product-shot--amoled,
+:root[data-theme='dark'] .product-shot--light {
+  display: none;
+}
+
+:root[data-theme='dark'] .product-shot--amoled {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .product-shot--light {
+    display: none;
+  }
+
+  :root:not([data-theme]) .product-shot--amoled {
+    display: block;
+  }
+}
+
+@media (max-width: 700px) {
+  .product-shots {
+    padding-inline: 0;
+  }
+
+  .product-shots-pair {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

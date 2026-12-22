@@ -14,7 +14,7 @@ export const ru: typeof en = {
     language: 'Язык',
     theme: 'Тема',
     switchTheme: 'Следующая тема —',
-    modes: { system: 'системная', light: 'светлая', dark: 'тёмная' },
+    modes: { system: 'системная', light: 'светлая', dark: 'AMOLED' },
   },
   hero: {
     title: 'Обмен файлами на своём сервере.',
@@ -32,6 +32,8 @@ export const ru: typeof en = {
     summary: 'Упорядочивайте файлы и решайте, кто сможет их увидеть.',
     libraryAlt: 'Библиотека файлов Claudy',
     markdownAlt: 'Просмотр заметки Markdown в Claudy',
+    analyticsAlt: 'Панель аналитики Claudy',
+    settingsAlt: 'Настройки хранилища Claudy',
     items: {
       files: {
         title: 'Файлы и папки',

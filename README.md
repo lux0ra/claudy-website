@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="https://github.com/lux0ra/claudy"><strong>Claudy</strong></a> ·
-  <a href="https://claudy.luxora.lol"><strong>claudy.luxora.lol</strong></a> ·
+  <a href="https://claudy.luxora.lol"><strong>Website</strong></a> ·
   <a href="#license"><strong>License</strong></a>
 </p>
 

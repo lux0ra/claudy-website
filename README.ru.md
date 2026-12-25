@@ -18,8 +18,8 @@
 
 <p align="center">
   <a href="https://github.com/lux0ra/claudy"><strong>Claudy</strong></a> ·
-  <a href="#быстрый-старт"><strong>Быстрый старт</strong></a> ·
-  <a href="#cloudflare-workers"><strong>Публикация</strong></a>
+  <a href="https://claudy.luxora.lol"><strong>claudy.luxora.lol</strong></a> ·
+  <a href="#лицензия"><strong>Лицензия</strong></a>
 </p>
 
 <p align="center">
@@ -66,55 +66,19 @@
 
 </details>
 
-<a id="быстрый-старт"></a>
-## ⚡ Быстрый старт
-
-Установите Bun и Node.js 22.17 или новее.
-
-```sh
-git clone https://github.com/lux0ra/claudy-website.git
-cd claudy-website
-bun install --frozen-lockfile
-bun run dev --host 127.0.0.1 --port 4173
-```
-
-Откройте [localhost:4173](http://127.0.0.1:4173/).
-
-| Команда | Назначение |
-| --- | --- |
-| `bun run check` | Проверить TypeScript и Svelte |
-| `bun run build` | Собрать сайт и Worker |
-| `bun run preview --host 127.0.0.1 --port 4174` | Запустить production-сборку в локальном `workerd` |
-| `bun run sync:upstream` | Обновить снимок релиза, документацию и историю изменений |
-| `bun run deploy:built --dry-run` | Проверить готовый пакет Worker |
-
 ## Архитектура
 
-SvelteKit пререндерит главную, документацию и историю изменений. Снимок последнего стабильного релиза Claudy хранится в `content/` и позволяет собирать сайт при недоступности GitHub. Руководство по установке использует `OBJECT_PROVIDER` — это имя настройки в приложении Claudy.
+SvelteKit пререндерит главную, документацию и историю изменений. Снимок последнего стабильного релиза Claudy хранится в `content/` и позволяет собирать сайт при недоступности GitHub.
 
 На главной `/api/release` обновляет данные стабильного релиза из GitHub с кешем на 30 минут. При сбое Worker отдаёт последний успешный ответ до семи дней, затем использует снимок из сборки.
 
-<a id="cloudflare-workers"></a>
-## ☁️ Cloudflare Workers
+<a id="лицензия"></a>
+## Лицензия
 
-Для публикации вручную задайте в `.env` переменную `PUBLIC_SITE_URL` с публичным адресом Worker или своим доменом. При сборке адрес используется для canonical, Open Graph, sitemap и robots.txt.
+Исходный код, дизайн, тексты и ресурсы этого сайта распространяются на условиях **All rights reserved** (`© 2026 luxora`). Подробности — в файле [LICENSE](LICENSE).
 
-```sh
-bunx wrangler login
-bun run deploy
-```
+Исключения:
 
-Для публикации через GitHub Actions добавьте следующие значения в настройки репозитория.
-
-| Имя | Тип | Значение |
-| --- | --- | --- |
-| `PUBLIC_SITE_URL` | Переменная | Публичный адрес Worker или свой домен |
-| `CLOUDFLARE_ACCOUNT_ID` | Переменная | ID аккаунта Cloudflare |
-| `CLOUDFLARE_API_TOKEN` | Секрет | Токен с правом редактировать Workers в нужном аккаунте |
-| `ENABLE_WORKERS_DEPLOY` | Переменная | Значение `true` включает публикацию из `main` |
-
-[Workflow сайта](.github/workflows/website.yml) проверяет PR и собирает сайт на `main`. Ежедневный запуск обновляет снимок Claudy перед сборкой. Если Worker нужно авторизовать в GitHub API, добавьте его секрет `GITHUB_TOKEN` в Cloudflare. [Руководство Cloudflare](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/)
-
-## Claudy by luxora
-
-[Приложение Claudy](https://github.com/lux0ra/claudy) распространяется под лицензией [AGPL-3.0-only](content/upstream/LICENSE). Оригинальный файл [NOTICE](content/upstream/NOTICE) входит в этот репозиторий.
+- [Приложение Claudy](https://github.com/lux0ra/claudy) и материалы в `content/upstream/` распространяются под лицензией [AGPL-3.0-only](content/upstream/LICENSE) (см. [NOTICE](content/upstream/NOTICE)).
+- Встроенный шрифт Geist Sans (`static/media/geist.woff2`) распространяется под лицензией [SIL Open Font License 1.1](static/media/geist-OFL.txt).
+- Сторонние пакеты из `package.json` остаются под своими лицензиями.

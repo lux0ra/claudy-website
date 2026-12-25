@@ -1,0 +1,21 @@
+Copyright (c) 2026 luxora. All rights reserved.
+
+This repository contains the source code, design, copy, and assets for the
+official Claudy website. No permission is granted to copy, modify, publish,
+distribute, sublicense, or use these materials for any purpose without prior
+written permission from the copyright holder, except as explicitly permitted by
+applicable law or the GitHub Terms of Service.
+
+Third-party and upstream exceptions
+-----------------------------------
+The terms above do not apply to the following materials, which remain governed
+by their own licenses:
+
+- `content/upstream/` — Documentation, changelog, configuration example, and
+  legal notices mirrored from Claudy (https://github.com/lux0ra/claudy),
+  licensed under AGPL-3.0-only. See `content/upstream/LICENSE` and
+  `content/upstream/NOTICE`.
+- `static/media/geist.woff2` — Geist Sans font software, licensed under the
+  SIL Open Font License, Version 1.1. See `static/media/geist-OFL.txt`.
+- Third-party packages declared in `package.json` — each governed by its
+  respective license.

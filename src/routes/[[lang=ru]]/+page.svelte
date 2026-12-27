@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import snapshot from '../../../content/release.json';
   import { useLocale } from '#lib/i18n/index';
+  import { buildSoftwareSchema, buildWebSiteSchema } from '#lib/seo';
 
   const locale = useLocale();
   import type { ReleaseResult } from '#lib/release';
@@ -13,6 +14,15 @@
   import Resources from '#lib/components/Resources.svelte';
 
   let result = $state<ReleaseResult>({ release: snapshot, source: 'snapshot' });
+  const structuredData = $derived([
+    buildWebSiteSchema(locale.language),
+    buildSoftwareSchema({
+      language: locale.language,
+      description: locale.text.hero.seoDescription,
+      version: result.release.tag,
+      publishedAt: result.release.publishedAt,
+    }),
+  ]);
 
   onMount(() => {
     const controller = new AbortController();
@@ -25,7 +35,12 @@
   });
 </script>
 
-<Seo title={locale.text.hero.seoTitle} description={locale.text.hero.seoDescription} path="/" />
+<Seo
+  title={locale.text.hero.seoTitle}
+  description={locale.text.hero.seoDescription}
+  path="/"
+  {structuredData}
+/>
 <Hero release={result.release} />
 <Features />
 <Architecture />

@@ -63,6 +63,9 @@ export const GET: RequestHandler = async ({ url }) => {
 function respond({ release, source, refreshAt }: Entry) {
   const maxAge = Math.max(0, Math.floor((refreshAt - Date.now()) / 1000));
   return json({ release, source } satisfies ReleaseResult, {
-    headers: { 'cache-control': `public, max-age=${maxAge}` },
+    headers: {
+      'cache-control': `public, max-age=${maxAge}`,
+      'x-robots-tag': 'noindex',
+    },
   });
 }

@@ -1,5 +1,12 @@
 <script lang="ts">
+  import snapshot from '../../../content/release.json';
   import { useLocale } from '#lib/i18n/index';
+  import {
+    buildBreadcrumbSchema,
+    buildTechArticleSchema,
+    buildWebSiteSchema,
+    siteOrigin,
+  } from '#lib/seo';
   import { ExternalLink } from '@lucide/svelte';
   import DocNav from './DocNav.svelte';
   import Seo from './Seo.svelte';
@@ -24,9 +31,34 @@
   const locale = useLocale();
   const changelog = $derived(current === 'changelog');
   const title = $derived(changelog ? locale.text.docs.changelog : document.title);
+  const fullUrl = $derived(siteOrigin + locale.path(path));
+  const breadcrumbs = $derived(
+    changelog
+      ? [
+          { name: 'Claudy', url: siteOrigin + locale.path('/') },
+          { name: title, url: fullUrl },
+        ]
+      : [
+          { name: 'Claudy', url: siteOrigin + locale.path('/') },
+          { name: locale.text.nav.docs, url: siteOrigin + locale.path('/docs') },
+          { name: title, url: fullUrl },
+        ],
+  );
+  const structuredData = $derived([
+    buildWebSiteSchema(locale.language),
+    buildBreadcrumbSchema(breadcrumbs),
+    buildTechArticleSchema({
+      title,
+      description,
+      url: fullUrl,
+      language: locale.language,
+      dateModified: snapshot.publishedAt,
+      version: document.version,
+    }),
+  ]);
 </script>
 
-<Seo title={`${title} — Claudy`} {description} {path} />
+<Seo title={`${title} — Claudy`} {description} {path} type="article" {structuredData} />
 <div class="wrap docs-layout">
   <DocNav {current} />
   <div class="docs-reading">

@@ -1,16 +1,25 @@
 <script lang="ts">
   import { ArrowRight } from '@lucide/svelte';
   import { useLocale } from '#lib/i18n/index';
+  import { buildBreadcrumbSchema, buildWebSiteSchema, siteOrigin } from '#lib/seo';
   import { docs } from '#lib/site';
   import DocNav from '#lib/components/DocNav.svelte';
   import Seo from '#lib/components/Seo.svelte';
   const locale = useLocale();
+  const structuredData = $derived([
+    buildWebSiteSchema(locale.language),
+    buildBreadcrumbSchema([
+      { name: 'Claudy', url: siteOrigin + locale.path('/') },
+      { name: locale.text.nav.docs, url: siteOrigin + locale.path('/docs') },
+    ]),
+  ]);
 </script>
 
 <Seo
   title={`${locale.text.nav.docs} — Claudy`}
-  description={locale.text.docs.summary}
+  description={locale.text.docs.seoDescription}
   path="/docs"
+  {structuredData}
 />
 <div class="wrap docs-layout">
   <DocNav current="index" />

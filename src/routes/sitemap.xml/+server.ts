@@ -1,12 +1,14 @@
+import snapshot from '../../../content/release.json';
 import { languages, localizedPath } from '#lib/i18n/locale';
 import { basePublicPaths } from '#lib/site';
 import { siteOrigin } from '#lib/seo';
 import type { RequestHandler } from './$types';
 
-export const prerender = Boolean(siteOrigin);
+export const prerender = true;
 
-export const GET: RequestHandler = ({ url }) => {
-  const origin = siteOrigin || url.origin;
+export const GET: RequestHandler = () => {
+  const origin = siteOrigin;
+  const lastmod = snapshot.publishedAt;
   const items = basePublicPaths.flatMap((path) => {
     const alternates = languages.map(
       (language) =>
@@ -19,6 +21,7 @@ export const GET: RequestHandler = ({ url }) => {
       [
         '  <url>',
         `    <loc>${origin}${localizedPath(language, path)}</loc>`,
+        `    <lastmod>${lastmod}</lastmod>`,
         ...alternates,
         '  </url>',
       ].join('\n'),

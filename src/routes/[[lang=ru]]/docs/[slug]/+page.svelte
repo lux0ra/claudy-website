@@ -9,6 +9,6 @@
 <DocArticle
   current={data.slug}
   path={`/docs/${data.slug}`}
-  description={locale.text.docs.items[data.slug].summary}
+  description={locale.text.docs.items[data.slug].seoDescription}
   document={data.document}
 />

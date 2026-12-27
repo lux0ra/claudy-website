@@ -23,7 +23,7 @@ export const en = {
     github: 'View on GitHub',
     seoTitle: 'Claudy — Self-hosted file sharing',
     seoDescription:
-      'Your files, media, and Markdown on a server you control. Explore Claudy and download the stable Linux release.',
+      'Self-hosted file sharing, media hosting, and Markdown notes in one Go Linux binary with SQLite. Explore Claudy and download the signed stable release.',
   },
   features: {
     title: 'Inside the workspace.',
@@ -145,22 +145,44 @@ export const en = {
   },
   docs: {
     summary: 'Install, configure, integrate and upgrade your Claudy server.',
+    seoDescription:
+      'Official Claudy documentation: install the Linux binary, configure storage and environment variables, integrate the API, and run signed upgrades.',
     onPage: 'On this page',
     source: 'View upstream source',
     changelog: 'Changelog',
-    changelogDescription: 'Release history and changes from the official Claudy repository.',
+    changelogDescription:
+      'Complete Claudy release history and changelog: new features, performance improvements, security hardening, and fixes from the official repository.',
     changelogIntro: 'All notable changes to Claudy are documented in this file.',
     items: {
-      installation: { title: 'Installation', summary: 'Linux setup, HTTPS and first run.' },
+      installation: {
+        title: 'Installation',
+        summary: 'Linux setup, HTTPS and first run.',
+        seoDescription:
+          'Install Claudy on Linux AMD64 or ARM64 with systemd, verify Ed25519 release signatures, configure HTTPS reverse proxy, and complete initial setup.',
+      },
       configuration: {
         title: 'Configuration',
         summary: 'Environment variables and storage modes.',
+        seoDescription:
+          'Configure Claudy environment variables, SQLite database settings, local disk, S3-compatible or Oracle Object Storage modes, and upload limits.',
       },
-      api: { title: 'API', summary: 'Uploads, tokens and client integrations.' },
-      upgrade: { title: 'Upgrade', summary: 'Signed updates, snapshots and rollback.' },
+      api: {
+        title: 'API',
+        summary: 'Uploads, tokens and client integrations.',
+        seoDescription:
+          'Claudy HTTP API reference: personal API tokens, file and screenshot uploads, resumable transfers, share links, and ShareX or client integrations.',
+      },
+      upgrade: {
+        title: 'Upgrade',
+        summary: 'Signed updates, snapshots and rollback.',
+        seoDescription:
+          'Upgrade Claudy safely with Ed25519-signed releases, automated SQLite backups, health checks, and instant rollback on Linux systemd servers.',
+      },
       oracle: {
         title: 'Oracle Object Storage',
         summary: 'Oracle authentication and bucket setup.',
+        seoDescription:
+          'Configure Oracle Cloud Infrastructure (OCI) Object Storage for Claudy with API key authentication, buckets, and hybrid local-plus-object storage.',
       },
     },
   },

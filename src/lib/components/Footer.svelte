@@ -33,7 +33,7 @@
 <footer class="site-footer">
   <div class="footer-columns">
     <div>
-      <b>Claudy by luxora</b>
+      <b>Claudy by <a href="https://luxora.lol/">luxora</a></b>
       <span class="footer-description">{locale.text.footer.summary}</span>
       <a class="footer-license" href={license}>AGPL-3.0-only</a>
     </div>
@@ -68,6 +68,11 @@
 </footer>
 
 <style>
+  .footer-columns b a {
+    display: inline;
+    padding: 0;
+    opacity: 1;
+  }
   .footer-description,
   .footer-columns a.footer-license {
     opacity: 0.6;

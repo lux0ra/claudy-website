@@ -8,7 +8,8 @@ export const siteOrigin = PUBLIC_SITE_URL || defaultSiteOrigin;
 const author = {
   '@type': 'Person',
   name: 'luxora',
-  url: 'https://github.com/lux0ra',
+  url: 'https://luxora.lol/',
+  sameAs: ['https://github.com/lux0ra'],
 };
 
 export function serializeJsonLd(data: unknown): string {

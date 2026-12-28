@@ -17,10 +17,8 @@
   let systemDark = $state(false);
   let open = $state(false);
   let menuButton: HTMLButtonElement;
-  const modes = $derived<Theme[]>(
-    systemDark ? ['system', 'light', 'dark'] : ['system', 'dark', 'light'],
-  );
-  const nextTheme = $derived(modes[(modes.indexOf(theme) + 1) % modes.length]);
+  const resolvedDark = $derived(theme === 'dark' || (theme === 'system' && systemDark));
+  const nextTheme = $derived<Exclude<Theme, 'system'>>(resolvedDark ? 'light' : 'dark');
   const themeLabel = $derived(
     `${locale.text.nav.theme}: ${locale.text.nav.modes[theme]}. ${locale.text.nav.switchTheme} ${locale.text.nav.modes[nextTheme]}`,
   );
@@ -43,8 +41,7 @@
 
   function changeTheme() {
     theme = nextTheme;
-    if (theme === 'system') delete document.documentElement.dataset.theme;
-    else document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.theme = theme;
 
     try {
       localStorage.setItem('claudy-theme', theme);

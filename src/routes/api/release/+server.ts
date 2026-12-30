@@ -2,7 +2,7 @@ import { GITHUB_TOKEN } from '$app/env/private';
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import snapshot from '../../../../content/release.json';
-import type { ReleaseResult } from '#lib/release';
+import { isNewerOrEqualRelease, type ReleaseResult } from '#lib/release';
 import { fetchStableRelease } from '#lib/server/github';
 
 export const prerender = false;
@@ -25,7 +25,9 @@ export const GET: RequestHandler = async ({ url }) => {
     ?.match(key)
     .then((response) => response?.json() as Promise<Entry> | undefined)
     .catch(() => undefined);
-  const previous = stored ?? localEntry;
+  const candidate = stored ?? localEntry;
+  const previous =
+    candidate && isNewerOrEqualRelease(candidate.release, snapshot) ? candidate : undefined;
 
   if (previous && Date.now() < previous.refreshAt) return respond(previous);
 
@@ -34,7 +36,9 @@ export const GET: RequestHandler = async ({ url }) => {
     let entry: Entry;
     try {
       const release = await fetchStableRelease(GITHUB_TOKEN);
-      entry = { release, source: 'live', checkedAt: now, refreshAt: now + freshFor * 1000 };
+      entry = isNewerOrEqualRelease(release, snapshot)
+        ? { release, source: 'live', checkedAt: now, refreshAt: now + freshFor * 1000 }
+        : { release: snapshot, source: 'snapshot', checkedAt: now, refreshAt: now + retryAfter * 1000 };
     } catch {
       const retained =
         previous?.source !== 'snapshot' && previous && now - previous.checkedAt < retainFor * 1000;

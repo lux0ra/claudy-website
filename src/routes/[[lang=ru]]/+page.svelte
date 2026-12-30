@@ -5,7 +5,7 @@
   import { buildSoftwareSchema, buildWebSiteSchema } from '#lib/seo';
 
   const locale = useLocale();
-  import type { ReleaseResult } from '#lib/release';
+  import { isNewerOrEqualRelease, type ReleaseResult } from '#lib/release';
   import Seo from '#lib/components/Seo.svelte';
   import Hero from '#lib/components/Hero.svelte';
   import Features from '#lib/components/Features.svelte';
@@ -28,7 +28,9 @@
     const controller = new AbortController();
     fetch('/api/release', { signal: controller.signal })
       .then(async (response) => {
-        if (response.ok) result = await response.json();
+        if (!response.ok) return;
+        const incoming: ReleaseResult = await response.json();
+        if (isNewerOrEqualRelease(incoming.release, result.release)) result = incoming;
       })
       .catch(() => {}); // The prerendered release remains usable offline or when the Worker is unavailable.
     return () => controller.abort();

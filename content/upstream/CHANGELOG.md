@@ -2,6 +2,138 @@
 
 All notable changes to Claudy are documented in this file.
 
+## [2.9.2] — 2026-12-30
+
+### Added
+- **QR Code Action in File Menu (`Admin.svelte`):** Added a "Show QR code" action directly inside the file context menu and mobile bottom sheet, opening `QrCodeModal` for the file's viewer link.
+
+### Fixed
+- **iOS Safari / PWA Image Clipboard Copy (`utils.ts`):** Updated `copyImageToClipboard` to pass a `Promise<Blob>` directly into `ClipboardItem` (with a resolved-blob fallback for older browsers) so WebKit/Safari retains user-gesture activation during async image fetch and PNG canvas conversion.
+
+### Documentation
+- Updated the README comparison table (EN & RU) to reflect built-in Multi-user and Passkeys (WebAuthn) support alongside the existing note on OAuth/OIDC.
+
+## [2.9.1] — 2026-12-30
+
+### Changed
+- **Admin Sidebar Storage Summary (`FileSidebar.svelte`):** Replaced the "Unlimited account quota" footer for admins without a personal quota cap (including in multi-user mode) with real server storage metrics — showing Local SSD usage, capacity bar, and remaining space in Local mode, a clean SSD + Cloud split in Hybrid mode, and Object Storage totals in Object-only mode while preserving quota privacy for regular users.
+- **Refined Scrollbar Styling (`app.css`):** Scoped standard `scrollbar-width`/`scrollbar-color` rules to Firefox (`@supports not selector(::-webkit-scrollbar)`) so Chromium/WebKit browsers render our clean `6px` rounded `::-webkit-scrollbar` instead of overriding it with the thicker native thin scrollbar.
+
+### Fixed
+- **Zero-Jump Files → Trash Collapse (`Admin.svelte`, `content-motion.ts`):** Added `min-h-8.5` to the workspace header row (preventing a 9px vertical snap when action buttons hide in empty Trash) and tuned the `smoothSlide` opacity fade curve (`t^1.55`) so the upload dropzone dissolves smoothly before reaching 0px height.
+- **Command Palette Scroll Locking (`CommandPalette.svelte`):** Added `overscroll-contain` on the backdrop and results list plus root scroll locking while `⌘K` Search is open so wheel/trackpad scrolling past the end of results never scrolls the underlying page.
+- **Upload Dropzone Neutral Monochrome (`Admin.svelte`):** Replaced Tailwind v4 `oklab` alpha-mixed `bg-card/50` + `border-border/80` on the upload dropzone with pure `bg-transparent` + `border-border` (`hover:bg-card`) to eliminate the faint purple tint on dark/OLED displays.
+
+## [2.9.0] — 2026-12-30
+
+### Added
+- **Streaming Folder & Public Share ZIP Downloads:** Added recursive folder ZIP streaming (`POST /api/admin/files/zip` with `folder_id`) preserving nested subfolder paths with safe filename deduplication and zero-CPU `zip.Store` streaming, plus public shared folder ZIP downloads (`GET /api/shares/{key}/zip`) that strictly skip private files/subfolders and enforce download limits. Accessible from the sidebar folder menu, folder cards, and public ShareViewer header.
+- **Zero-Dependency QR Codes for Links:** Added an offline ISO/IEC 18004 QR code generator (`web/src/lib/qr.ts`) and `QrCodeModal` with high-contrast SVG rendering and one-click SVG download in `ShareModal`, `Viewer`, and `ShareViewer`.
+- **Smart `⌘V` URL Paste:** Pasting a standalone `http://` or `https://` URL on the File Manager page automatically opens the "Upload from URL" dialog prefilled with the URL (regular text/code pastes still open the Note Editor).
+- **Copy Image & Copy Markdown:** Added one-click "Copy image" (converting to PNG via canvas for full clipboard compatibility) in the Viewer header and file context menu, plus "Copy Markdown" (`![name](url)` / `[name](url)`) in the file context menu.
+
+### Fixed
+- **Discord Video Embeds (`preview.go`):** For `mp4`/`webm` videos ≤ 50 MiB, omitted the conflicting `oEmbed` `type="link"` tag and incomplete `twitter:card="player"` tag and added fallback `1280×720` dimensions so Discord renders the native video player cleanly; for videos > 50 MiB or `.mov`/`.mkv`, fall back to a `summary_large_image` thumbnail card so Discord still shows a rich preview.
+- **Route-Aware Initial Skeleton Loader:** Matched the initial loading skeleton (`LoadingSkeleton`) to the active route (`Files`, `Analytics`, or `Settings`) instead of always flashing the File Manager layout on page refresh.
+- **Sticky Sidebar Scroll Alignment:** Aligned the desktop sidebar's `sticky top-[72px]` offset with the `52px` header + `20px` main padding so it no longer shifts by 4px when scrolling begins.
+- **Tab Transition Timing:** Restored the smoother `95ms → 210ms` (main pages) and `90ms → 200ms` (Settings/Analytics sub-tabs) transition timings.
+
+## [2.8.7] — 2026-12-29
+
+### Changed
+- **Animated Workspace Header & Breadcrumbs:** Added smooth transitions for the File Manager section heading, folder breadcrumbs (`in:fly`), file count badge, contextual action buttons (New Folder / Empty Trash), and the dropzone target folder subtitle (`smoothSlide` + `contentMotion`).
+- **Balanced Page & Tab Transition Timings:** Tuned two-phase page transitions (`80ms → 185ms`), Settings/Analytics sub-tab transitions (`75ms → 175ms`), and sliding tab indicator (`215ms`) for a snappier, balanced feel.
+
+## [2.8.6] — 2026-12-29
+
+### Changed
+- **Shimmer Skeleton Loaders:** Replaced full-screen and section loading spinners across the app (initial load, file grid/list, Analytics, Settings, Viewer, ShareViewer, ShareModal, ZIP preview) with contextual GPU-composited shimmer skeleton blocks (`LoadingSkeleton.svelte`) featuring subtle staggered entrance and `prefers-reduced-motion` support.
+- **Fluid Two-Phase Page & Tab Transitions:** Added interruptible exit → enter transitions (`createTabTransition`) across main pages (Files / Analytics / Settings) and sub-tabs (Settings and Analytics) paired with a smooth sliding active-tab indicator (`tabIndicator`), refined Apple-style ease-out curves (`cubic-bezier(0.23, 1, 0.32, 1)` and iOS drawer curve `cubic-bezier(0.32, 0.72, 0, 1)`), and `scrollbar-gutter: stable` with a sleeker `4px` scrollbar to eliminate horizontal layout shift between short and scrollable pages.
+- **Compact Login & Registration Prompt:** Tightened the Login and SetupWizard sizing (`max-w-[300px]` / `h-9.5` controls) and replaced the top Sign in / Register segmented toggle with a clean bottom prompt ("No account? Sign up" / "Already have an account? Sign in").
+
+### Fixed
+- **Zero-Jump Collapsible Panels (`smoothSlide`):** Fixed the abrupt final-frame jump when closing filters, upload options, upload queue, password form, trash controls, and other collapsible panels inside Tailwind v4 `space-y-*` and flex/grid containers by smoothly compensating parent gap margins during collapse.
+- **Command Palette Keyboard Handling:** Fixed `Escape`, `ArrowUp`, `ArrowDown`, and `Enter` not working while focused inside the `⌘K` search input (`CommandPalette.svelte`).
+
+## [2.8.5] — 2026-12-29
+
+### Changed
+- **Login & Initial Setup Screens:** Redesigned the authentication screen and initial Setup Wizard into a cleaner frameless layout with a left-aligned brand header, large borderless Claudy icon, monospace server host address on login, a 4-step progress indicator with smooth step transitions in SetupWizard, taller `rounded-xl` inputs/buttons, soft segmented login/register switcher, and safe-area positioning for top-right theme/language toggles.
+
+## [2.8.4] — 2026-12-29
+
+### Fixed
+- **PWA & iOS Home Screen Icons:** Replaced the rough aliased placeholder `icon-192.png` and `icon-512.png` with the official anti-aliased Claudy cloud-outline icons, added native 180×180 `apple-touch-icon.png`, and served `/apple-touch-icon.png` from embedded static assets.
+
+## [2.8.3] — 2026-12-29
+
+### Fixed
+- **Mobile PWA Safe-Area (Notch / Dynamic Island):** Added `env(safe-area-inset-top/left/right)` padding to the sticky glass header, mobile sidebar drawer, Command Palette, and fullscreen mobile Note Editor so top controls stay cleanly below the status bar and notch in iOS PWA and Android edge-to-edge/cutout modes.
+- **Mobile Accidental Zoom:** Added `touch-action: manipulation` on `html, body` and `maximum-scale=1.0, user-scalable=no` in viewport meta to prevent double-tap zooming on background taps and input auto-zoom on mobile devices.
+
+## [2.8.2] — 2026-12-29
+
+### Fixed
+- **Context Menu Text Wrapping:** Expanded file, bulk-actions, sidebar folder, and user context menus to fit their labels cleanly on a single left-aligned line (`w-max min-w-48` + `whitespace-nowrap`) so longer localized actions (e.g. Russian copy-link items) never wrap into two lines.
+
+## [2.8.1] — 2026-12-29
+
+### Changed
+- **Command Palette & Navbar Search:** Replaced the bordered `⌘K` badge in the top navbar with a clean borderless Search button matching the rest of the header, centered the Command Palette dialog vertically on desktop, removed the unwanted focus outline box on the search input, and refined spacing and contrast.
+- **Smoother UI Motion:** Eliminated layout jumps when switching between All Files and Trash by smoothly sliding the upload dropzone, folders grid, upload queue, and job status bars; added smooth `slide` transitions to the Filters panel, active filter chips, and Trash retention controls; added `fade` backdrop transitions across modals and the lightbox, `fly` transitions for toasts, and `contentMotion` transitions when switching shared folder views (`Gallery` / `Grid` / `List`).
+
+## [2.8.0] — 2026-12-29
+
+### Added
+- **WebDAV Network Drive (`/dav/`):** Opt-in WebDAV Class 2 endpoint (`OPTIONS`, `PROPFIND`, `PROPPATCH`, `GET`, `HEAD`, `PUT`, `DELETE`, `MKCOL`, `MOVE`, `LOCK`, `UNLOCK`) over virtual SQLite folders and files, enabling read-write mounting in macOS Finder (`⌘K`), Windows, and mobile clients. Protected by dedicated `webdav`-scoped API tokens, failed-auth IP lockout, `CSP: sandbox` + safe attachment headers, per-path write serialization, and quota/blocklist enforcement.
+- **Remote URL Upload (`POST /api/admin/upload-url`):** Download public HTTP/HTTPS files directly into Claudy from the File Manager or Command Palette with strict SSRF and DNS rebinding protection (`internal/netpolicy`, public IPv4/IPv6 pinning, ports `80`/`443` only, redirect re-validation, `DisableCompression`), dedicated concurrency slots, and early quota/blocklist enforcement.
+- **Passkeys (WebAuthn — Touch ID / Face ID / Windows Hello):** Zero-dependency Go stdlib WebAuthn verification (ES256, EdDSA, RS256) with SQLite migration v12, discoverable credentials, required user verification (`UV`), monotonic `sign_count` clone protection, and device management in `Settings → Account`.
+- **Upload Security, Lossless EXIF Stripping & Auto Image Optimization (`Settings → Policies`):** Configurable blocked file extensions (with one-click dangerous executables preset enforced across uploads, resumable uploads, notes, renames, URL uploads, and WebDAV), streaming lossless EXIF/GPS/XMP/IPTC/comment removal for JPEG & PNG (preserving `ICC_PROFILE` and EXIF `Orientation`), and optional low-RAM auto-compression for large JPEG/PNG files (skipping APNG, 16-bit, and ICC-tagged PNGs; keeping original unless >=5% smaller).
+- **Rich Social Previews & oEmbed 1.0 (`/api/oembed`):** Enhanced Open Graph, Twitter Cards, and oEmbed metadata for Telegram, Discord, and iMessage, strictly refusing private, deleted, password-protected, or download-limited share links.
+- **Shared Folder Photo Gallery & Lightbox:** Added Gallery / Grid / List view switcher for public shared folders (`ShareViewer`) with auto-gallery for media folders and a fullscreen lightbox supporting keyboard (`←`/`→`/`Esc`) and touch swipe navigation.
+- **Productivity & PWA:** Added `⌘K` / `Ctrl+K` Command Palette (instant file/folder/tag search and quick actions), recursive Folder Drag & Drop upload preserving virtual directory hierarchies, one-click ShareX `.sxcu` / MacShot / iOS Shortcuts presets in `Settings → API Tokens`, and installable PWA manifest with confirmed Share Target upload.
+- **Localization:** Full English and Russian translations for all new v2.8.0 features and server error codes.
+
+## [2.7.8] — 2026-12-23
+
+### Changed
+- Removed the duplicate upload button from the mobile file manager header. The upload area still opens the file picker and shows upload options.
+
+## [2.7.7] — 2026-12-23
+
+### Changed
+- Refined admin and public viewer surfaces, including pure black OLED panels and subtle contrast for nested controls and cards.
+- Added a shared motion system for page and folder navigation, sidebar and folder expansion, menus, dialogs, toasts, theme changes, and copy confirmations.
+- Added quick transitions between Settings and Analytics tabs while keeping the navigation still and preserving drafts and tab state.
+- Smoothed file reordering and view changes, Analytics chart transitions, and expandable Settings panels. Motion respects the system reduced-motion preference.
+
+## [2.7.6] — 2026-12-23
+
+### Changed
+- **Geist Sans Typography:** Embedded local Geist Sans 1.400 Variable WOFF2 (`web/src/assets/fonts/geist.woff2`, 58 512 bytes, with SIL OFL 1.1 license notice `geist-OFL.txt`) bundled via Vite into `/assets/` across the entire interface without external CDNs; kept monospace strictly for code and technical values rather than ordinary filenames.
+- **Typographic Hierarchy, OLED Palette & Motion:** Introduced landing-inspired `.page-title`, `.section-eyebrow`, `.kpi-value`, borderless `.glass-header` (top navbar and mobile bottom bar without divider borders), refined OLED dark tokens (`data-oled="1"`, `#000000` background, `#090909` panels, `#161616` card border), thin custom scrollbars, `2px` keyboard focus ring (`outline-offset: 2px`), and subtle `160ms` menu/dialog/toast entrance motion respecting `prefers-reduced-motion`.
+- **Sidebar & File Manager:** Moved the desktop Sidebar collapse button directly into `FileSidebar` to the right of the Library heading, displayed the open button to the left of the File Manager title when collapsed, removed the freed overline row above the title, grouped section heading with file count badge so they never wrap separately, improved secondary `+` button contrast, and localized the desktop Folders root breadcrumb.
+- **Public Viewers & Headings:** Applied borderless `.glass-header` and clean non-monospace filename typography to `Viewer` and `ShareViewer`, and updated page title typography in `Analytics` and `Settings`.
+
+## [2.7.5] — 2026-12-22
+
+### Added
+- **Storage Rules (`Settings → Storage`):** Per-category routing (`image`, `video`, `audio`, `document`, `archive`, `code`, `other`), size-threshold routing (`> X MB`), deterministic priority (`explicit override → size rule → category rule → default`), and optional space-only automatic fallback (disabled by default; never bypasses quotas, limits, or OS reserve; never triggers on auth/integrity/ambiguous write errors). Resumable uploads lock their resolved storage destination at init time.
+- **Bulk storage moves & integrity check:** Refactored single-file move into a shared safe streaming helper (`moveFile`) and added bounded bulk move queue (`/api/admin/storage/moves`) with progress, pending/completed/failed counts, cancel, and retry failed. Added manual streaming SHA-256 integrity check (`/api/admin/storage/integrity`) for selected files.
+- **Storage Overview & Orphaned Objects:** Extended storage overview with logical bytes, physical bytes, in-flight upload bytes, free disk space, deduplication savings, and pending-delete counters. Added explicit admin Orphaned Objects scan (`local` or explicit `cloud` scan, capped at 500 items) and confirmed delete after re-checking blob references.
+- **Media Viewer & Metadata:** Added SQLite migration v11 with rich media/archive columns (`media_format`, `video_codec`, `audio_codec`, `fps`, `bitrate`, `sample_rate`, `archive_entries`, `archive_uncompressed_bytes`), single-call optional `ffprobe` metadata extraction with lazy backfill on view (local files only; zero startup scan), safe stdlib `archive/zip` listing (`/api/files/{id}/archive` and share-scoped routes, pre-allocation EOCD guard capping 5,000 entries / 2 MiB central directory before `zip.NewReader`, 500-entry / 128 KiB JSON display cap, encrypted/ZIP64/corrupt detection), image zoom/pan/fit/1:1/fullscreen, enhanced video/audio controls (playback rate, PiP), safe native PDF preview iframe, and authorized folder Prev/Next navigation (`/api/admin/files/{id}/neighbors`, skipped on unauthenticated public pages).
+- **Localization:** Added English and Russian translations for all new v2.7.5 UI controls and messages.
+
+## [2.7.0] — 2026-12-22
+
+### Added
+- **Localization (English & Russian):** Added a zero-dependency, typed, reactive Svelte 5 i18n system (`web/src/lib/i18n/`) with English (`en`) as the primary/fallback locale and lazy-loaded Russian (`ru`) via dynamic `import('./ru')`.
+- **Automatic detection & persistence:** Detects browser language on first visit, persists manual choice (`System` / `English` / `Русский`) in `localStorage` across logout and pre-auth screens, and sets `<html lang>` pre-paint in `theme.js` to avoid flashing the wrong language.
+- **Language controls:** Added a compact Language selector in `Settings → Account → Appearance` and a `LanguageToggle` menu on Login/Registration, Setup Wizard, main navbar, and public pages (`Viewer`, `ShareViewer`).
+- **Pluralization & formatting:** Implemented `Intl.PluralRules` Russian plurals (1/2/5/21) and localized formatting for numbers, bytes, dates, times, and uptime.
+- **Machine error codes:** `jsonError` in `internal/server/server.go` now returns a stable `"code"` alongside `"error"` (preserving full backward compatibility) so frontend error messages localize cleanly.
+- **i18n CI guard & unit tests:** Added `npm run i18n:check` (`web/scripts/check-i18n.mjs`) to verify dictionary parity, `{param}` placeholders, non-empty values, and Russian plural completeness in CI, plus unit tests in `web/tests/i18n.test.ts`.
+
 ## [2.6.15] — 2026-12-22
 
 ### Added
